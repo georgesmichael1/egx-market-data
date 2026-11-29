@@ -1,0 +1,37 @@
+{
+  "baseline_ma100": {
+    "ann_ret": 0.064,
+    "max_dd": -0.3915,
+    "cash_share": 0.46
+  },
+  "baseline_ma200": {
+    "ann_ret": 0.0028,
+    "max_dd": -0.5541,
+    "cash_share": 0.449
+  },
+  "ridge_ma100": {
+    "ann_ret": 0.0732,
+    "max_dd": -0.5442,
+    "cash_share": 0.46
+  },
+  "ridge_ma200": {
+    "ann_ret": 0.0023,
+    "max_dd": -0.718,
+    "cash_share": 0.449
+  },
+  "lgbm_ma100": {
+    "ann_ret": 0.0827,
+    "max_dd": -0.4491,
+    "cash_share": 0.46
+  },
+  "lgbm_ma200": {
+    "ann_ret": 0.0258,
+    "max_dd": -0.6551,
+    "cash_share": 0.449
+  },
+  "benchmark_liquid60": {
+    "ann_ret": 0.1342,
+    "max_dd": -0.5127
+  },
+  "_variants_counted": 6
+}
