@@ -1,0 +1,9 @@
+{
+  "area": "stocks-intraday",
+  "stocks_total": 289,
+  "stocks_with_candles": 277,
+  "bars_this_run": 15367,
+  "warnings_count": 12,
+  "problems": [],
+  "last_run_cairo": "2026-11-29 17:05:43 EET"
+}
