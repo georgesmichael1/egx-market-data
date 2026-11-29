@@ -1,0 +1,349 @@
+{
+  "baseline": {
+    "always_invested_gross": {
+      "ann_ret": 0.0594,
+      "ann_vol": 0.432,
+      "sharpe": 0.1374,
+      "max_dd": -0.7952,
+      "total_ret": 1.5895,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.5657,
+      "periods": 198
+    },
+    "always_invested_net": {
+      "ann_ret": 0.0004,
+      "ann_vol": 0.4318,
+      "sharpe": 0.0009,
+      "max_dd": -0.8288,
+      "total_ret": 0.0064,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.5556,
+      "periods": 198
+    },
+    "market_filter_net": {
+      "ann_ret": 0.0047,
+      "ann_vol": 0.369,
+      "sharpe": 0.0128,
+      "max_dd": -0.8303,
+      "total_ret": 0.0812,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.3687,
+      "periods": 198
+    },
+    "score_floor_net": {
+      "ann_ret": 0.0004,
+      "ann_vol": 0.4318,
+      "sharpe": 0.0009,
+      "max_dd": -0.8288,
+      "total_ret": 0.0064,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.5556,
+      "periods": 198
+    },
+    "mkt_plus_score_net": {
+      "ann_ret": 0.0047,
+      "ann_vol": 0.369,
+      "sharpe": 0.0128,
+      "max_dd": -0.8303,
+      "total_ret": 0.0812,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.3687,
+      "periods": 198
+    },
+    "buffer_hold_net": {
+      "ann_ret": 0.0203,
+      "ann_vol": 0.4156,
+      "sharpe": 0.0489,
+      "max_dd": -0.839,
+      "total_ret": 0.394,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.5455,
+      "periods": 198
+    },
+    "buffer_plus_mkt_net": {
+      "ann_ret": 0.0105,
+      "ann_vol": 0.3478,
+      "sharpe": 0.0301,
+      "max_dd": -0.8155,
+      "total_ret": 0.1875,
+      "mean_ic": 0.0061,
+      "hit_rate": 0.3434,
+      "periods": 198
+    }
+  },
+  "ridge": {
+    "always_invested_gross": {
+      "ann_ret": 0.097,
+      "ann_vol": 0.4738,
+      "sharpe": 0.2048,
+      "max_dd": -0.8519,
+      "total_ret": 3.6087,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.5051,
+      "periods": 198
+    },
+    "always_invested_net": {
+      "ann_ret": 0.0227,
+      "ann_vol": 0.4742,
+      "sharpe": 0.048,
+      "max_dd": -0.9034,
+      "total_ret": 0.4492,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.4899,
+      "periods": 198
+    },
+    "market_filter_net": {
+      "ann_ret": -0.0107,
+      "ann_vol": 0.3901,
+      "sharpe": -0.0275,
+      "max_dd": -0.9162,
+      "total_ret": -0.1629,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.303,
+      "periods": 198
+    },
+    "score_floor_net": {
+      "ann_ret": 0.0227,
+      "ann_vol": 0.4742,
+      "sharpe": 0.048,
+      "max_dd": -0.9034,
+      "total_ret": 0.4492,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.4899,
+      "periods": 198
+    },
+    "mkt_plus_score_net": {
+      "ann_ret": -0.0107,
+      "ann_vol": 0.3901,
+      "sharpe": -0.0275,
+      "max_dd": -0.9162,
+      "total_ret": -0.1629,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.303,
+      "periods": 198
+    },
+    "buffer_hold_net": {
+      "ann_ret": 0.013,
+      "ann_vol": 0.4411,
+      "sharpe": 0.0296,
+      "max_dd": -0.8569,
+      "total_ret": 0.2385,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.5101,
+      "periods": 198
+    },
+    "buffer_plus_mkt_net": {
+      "ann_ret": 0.0129,
+      "ann_vol": 0.3642,
+      "sharpe": 0.0354,
+      "max_dd": -0.8505,
+      "total_ret": 0.2356,
+      "mean_ic": -0.0112,
+      "hit_rate": 0.303,
+      "periods": 198
+    }
+  },
+  "lgbm": {
+    "always_invested_gross": {
+      "ann_ret": 0.1393,
+      "ann_vol": 0.4069,
+      "sharpe": 0.3423,
+      "max_dd": -0.6416,
+      "total_ret": 7.5963,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.5505,
+      "periods": 198
+    },
+    "always_invested_net": {
+      "ann_ret": 0.0535,
+      "ann_vol": 0.4071,
+      "sharpe": 0.1315,
+      "max_dd": -0.7493,
+      "total_ret": 1.3642,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.5253,
+      "periods": 198
+    },
+    "market_filter_net": {
+      "ann_ret": -0.0336,
+      "ann_vol": 0.3081,
+      "sharpe": -0.109,
+      "max_dd": -0.8743,
+      "total_ret": -0.4308,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.3434,
+      "periods": 198
+    },
+    "score_floor_net": {
+      "ann_ret": 0.0535,
+      "ann_vol": 0.4071,
+      "sharpe": 0.1315,
+      "max_dd": -0.7493,
+      "total_ret": 1.3642,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.5253,
+      "periods": 198
+    },
+    "mkt_plus_score_net": {
+      "ann_ret": -0.0336,
+      "ann_vol": 0.3081,
+      "sharpe": -0.109,
+      "max_dd": -0.8743,
+      "total_ret": -0.4308,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.3434,
+      "periods": 198
+    },
+    "buffer_hold_net": {
+      "ann_ret": 0.0193,
+      "ann_vol": 0.3853,
+      "sharpe": 0.0502,
+      "max_dd": -0.8205,
+      "total_ret": 0.3714,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.5202,
+      "periods": 198
+    },
+    "buffer_plus_mkt_net": {
+      "ann_ret": -0.0423,
+      "ann_vol": 0.3078,
+      "sharpe": -0.1376,
+      "max_dd": -0.8763,
+      "total_ret": -0.5103,
+      "mean_ic": 0.0196,
+      "hit_rate": 0.3182,
+      "periods": 198
+    }
+  },
+  "_benchmark_equal_weight_liquid60": {
+    "ann_ret": 0.1342,
+    "max_dd": -0.5127,
+    "periods": 198
+  },
+  "_watchlist_as_of": "2026-11-29",
+  "_watchlist": [
+    {
+      "symbol": "EGBE",
+      "turnover_6m": 70813392.24899998,
+      "baseline": -2.48,
+      "ridge": 0.307,
+      "lgbm": 8.268
+    },
+    {
+      "symbol": "ROTO",
+      "turnover_6m": 118030121.5305,
+      "baseline": -0.308,
+      "ridge": 0.066,
+      "lgbm": 0.012
+    },
+    {
+      "symbol": "PRDC",
+      "turnover_6m": 32598975.68,
+      "baseline": -0.133,
+      "ridge": 0.051,
+      "lgbm": -0.005
+    },
+    {
+      "symbol": "OFH",
+      "turnover_6m": 32748797.76386714,
+      "baseline": -0.133,
+      "ridge": 0.042,
+      "lgbm": -0.016
+    },
+    {
+      "symbol": "ELSH",
+      "turnover_6m": 30874029.5,
+      "baseline": -0.062,
+      "ridge": 0.04,
+      "lgbm": -0.014
+    },
+    {
+      "symbol": "EXPA",
+      "turnover_6m": 28394663.11,
+      "baseline": -0.138,
+      "ridge": 0.036,
+      "lgbm": -0.006
+    },
+    {
+      "symbol": "RMDA",
+      "turnover_6m": 28036342.475,
+      "baseline": -0.012,
+      "ridge": 0.025,
+      "lgbm": -0.019
+    },
+    {
+      "symbol": "EGTS",
+      "turnover_6m": 28993547.145000003,
+      "baseline": -0.295,
+      "ridge": 0.025,
+      "lgbm": -0.016
+    },
+    {
+      "symbol": "MASR",
+      "turnover_6m": 57548341.724999994,
+      "baseline": -0.06,
+      "ridge": 0.025,
+      "lgbm": -0.021
+    },
+    {
+      "symbol": "CLHO",
+      "turnover_6m": 36244363.75,
+      "baseline": 0.092,
+      "ridge": 0.021,
+      "lgbm": -0.002
+    },
+    {
+      "symbol": "UEGC",
+      "turnover_6m": 30595220.1591177,
+      "baseline": -0.182,
+      "ridge": 0.021,
+      "lgbm": -0.022
+    },
+    {
+      "symbol": "RAYA",
+      "turnover_6m": 47241096.86,
+      "baseline": 0.011,
+      "ridge": 0.014,
+      "lgbm": -0.009
+    },
+    {
+      "symbol": "ELEC",
+      "turnover_6m": 36525083.47,
+      "baseline": -0.248,
+      "ridge": 0.013,
+      "lgbm": -0.018
+    },
+    {
+      "symbol": "HDBK",
+      "turnover_6m": 27341402.48,
+      "baseline": -0.141,
+      "ridge": 0.013,
+      "lgbm": -0.039
+    },
+    {
+      "symbol": "OCDI",
+      "turnover_6m": 47308203.06,
+      "baseline": -0.101,
+      "ridge": 0.011,
+      "lgbm": -0.013
+    }
+  ],
+  "_ridge_weights": {
+    "mom_21_z": 0.0043,
+    "mom_63_z": 0.0014,
+    "mom_126_z": -0.0127,
+    "vol_20_z": 0.0134,
+    "dist_high_252_z": 0.0032,
+    "vol_chg_21_z": -0.0022,
+    "log_turnover_z": -0.0911
+  },
+  "_lgbm_importance": {
+    "log_turnover_z": 729,
+    "mom_126_z": 362,
+    "vol_20_z": 339,
+    "dist_high_252_z": 211,
+    "vol_chg_21_z": 209,
+    "mom_63_z": 160,
+    "mom_21_z": 140
+  }
+}
