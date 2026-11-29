@@ -1,17 +1,18 @@
 name: EGX All Updates (3 jobs in parallel)
 
 # One workflow, three jobs side by side (same pattern as the BiH repo).
-#   Post-close (Sun-Thu 11:45 UTC = 13:45/14:45 Cairo): all jobs.
+#   Post-close (Sun-Thu 13:15 UTC = 15:15 Cairo winter / 16:15 summer):
+#     all jobs, always after the 14:30 Cairo close with a safe margin.
 #   Mid-session (Sun-Thu 08:30 UTC): intraday capture only.
 #   Sunday 05:15 UTC: instruments refresh + funds monthly history.
 # A manual run starts all three jobs; tick backfill=true for a full history refetch.
 # Note: Egypt is UTC+2 in winter and UTC+3 in summer, so the Cairo wall-clock
-# time of these crons moves by an hour with DST. Both slots stay inside or
-# right after the 10:00-14:30 session either way.
+# time of these crons moves by an hour with DST; 13:15 UTC stays after the
+# 14:30 close in both seasons.
 
 on:
   schedule:
-    - cron: '45 11 * * 0-4'
+    - cron: '15 13 * * 0-4'
     - cron: '30 8 * * 0-4'
     - cron: '15 5 * * 0'
   workflow_dispatch:
@@ -32,7 +33,7 @@ env:
 
 jobs:
   stocks-daily:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 11 * * 0-4'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 13 * * 0-4'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -68,7 +69,7 @@ jobs:
           fi
 
   stocks-intraday:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 11 * * 0-4' || github.event.schedule == '30 8 * * 0-4'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 13 * * 0-4' || github.event.schedule == '30 8 * * 0-4'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -100,7 +101,7 @@ jobs:
           fi
 
   funds-and-indices:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 11 * * 0-4' || github.event.schedule == '15 5 * * 0'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 13 * * 0-4' || github.event.schedule == '15 5 * * 0'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
