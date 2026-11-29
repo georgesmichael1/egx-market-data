@@ -1,0 +1,80 @@
+# The learning machine (model/)
+
+A walk-forward stock-ranking engine for EGX, built on this repo's daily data.
+It never trades and never touches money. Its only output is a ranked
+watchlist with measured hit rates. Not financial advice.
+
+## Run it
+
+```
+pip install -r model/requirements.txt
+python model/run_model.py        # from the repo root
+```
+
+Outputs land in `model/results/`:
+- `summary.json` - all backtest stats, today's watchlist, learned weights
+- `equity_curves.csv` - net equity curve per model vs the benchmark
+- `baseline_periods.csv`, `ridge_periods.csv`, `lgbm_periods.csv` - every
+  walk-forward period: scores, picks, hit
+
+## How it works (plain words)
+
+1. **Collect history** - reads every `data/stocks/daily/*.csv`.
+2. **Signals** - per stock per day: 1/3/6-month momentum, 20-day volatility,
+   distance from 52-week high, volume change, liquidity (turnover). Each
+   signal is z-scored against all stocks that day, so it means "sigmas
+   above/below the average stock".
+3. **Answer** - the return over the next 21 trading days, minus that day's
+   universe average (teaches ranking, not market direction). The model only
+   sees this in training, never when deciding.
+4. **Three models** - BASELINE (fixed hand-picked weights), RIDGE (linear
+   regression with weight shrinking), LIGHTGBM (boosted trees).
+5. **Honest testing** - walk-forward only: train on a rolling 8-year past
+   window, test the next month, roll. A purge gap wider than the horizon
+   sits between train and test. Dates are never shuffled.
+6. **Liquid subset** - at each date only the top 60 stocks by trailing
+   6-month median turnover, each with 2.5+ years of history.
+7. **Buy-or-cash rules** - tested as variants on top: market-trend filter
+   (equal-weight liquid index under its ~200-day average), minimum-score
+   floor, and a hold-buffer that keeps positions while they stay in the
+   top 15 to cut trading costs. All results are net of 0.8% round-trip costs.
+
+## What the first honest test found (data through 2026-11-29)
+
+- **No model beat simply holding the liquid 60 equally, after costs.**
+  Benchmark: ~13.4%/yr (EGP, nominal) with a -51% worst drawdown.
+  Best model variant (LightGBM, always invested): ~5.3%/yr net.
+- Ranking power is weak: average rank-IC 0.006 (baseline) to 0.020
+  (LightGBM). Under ~0.03 is considered noise-level.
+- Signal diagnostic (which signals had any power, 2010-2026, liquid 60):
+  - low 20-day volatility: the strongest (IC -0.045, calm stocks win)
+  - falling volume: helps (volume spikes come before drops)
+  - smaller turnover: mild help (size effect)
+  - near 52-week high: mild help
+  - 1/3/6-month momentum: nothing on EGX
+- Two bugs were caught and fixed during testing (a cost-calculation bug and
+  a future-leak in the market filter); the numbers above are after the fixes.
+- 21 strategy variants were tested (3 models x 7 rule sets) plus the
+  per-signal diagnostic.
+
+**Honest weaknesses:** today's stock list means delisted stocks are missing
+(survivorship bias); EGX returns are nominal EGP through big devaluations;
+0.8% round-trip cost is an estimate; ~200 test periods is a small sample;
+a real order book has slippage the test ignores.
+
+## Today's watchlist (2026-11-29, ridge ranking)
+
+EGBE, ROTO, PRDC, OFH, ELSH - suggestion only, from a model with the weak
+edge described above. See `model/results/summary.json` for all scores.
+
+## Knobs to edit (top of run_model.py)
+
+`TOP_K_HOLD` (stocks held), `HORIZON` (holding period), `TOP_N_LIQUID`,
+`COST_PER_SIDE`, `TRAIN_YEARS`, `RIDGE_ALPHA`, `LGBM_PARAMS`, feature
+weights in `BASELINE_W`.
+
+## Ideas for v2
+
+fundamental features from the daily snapshot P/E, shorter-horizon labels,
+EGX30-index market filter once `data/indices.csv` has a year of history,
+monthly retraining as a job in the consolidated workflow.
