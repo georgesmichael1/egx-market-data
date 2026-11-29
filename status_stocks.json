@@ -70,9 +70,14 @@
     "VLMR",
     "WATP"
   ],
-  "warnings": [],
+  "warnings": [
+    "CICH: no EGXHub daily candles",
+    "EXPA: no EGXHub daily candles",
+    "MFPC: no EGXHub daily candles",
+    "SCEM: no EGXHub daily candles"
+  ],
   "problems": [],
-  "last_run_cairo": "2026-11-29 17:20:23 EET",
+  "last_run_cairo": "2026-11-29 17:34:29 EET",
   "validation": {
     "files_checked": 289,
     "cross_checked": 21,

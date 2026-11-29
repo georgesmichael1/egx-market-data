@@ -1,6 +1,10 @@
 slug,name
 15-30-fixed-income-fund,15 30 fixed income fund
+acumen-iqtinas-fund,acumen iqtinas fund
+afaaq-fixed-income-fund,afaaq fixed income fund
 agricultural-bank-fund-1,agricultural bank fund 1
+akary-halan-az-real-estate-fund,akary halan az real estate fund
+al-ahly-dahab-fund,al ahly dahab fund
 al-baraka-bank-shariah-balanced-fund,al baraka bank shariah balanced fund
 al-barakat-fund,al barakat fund
 al-hasad-daily-fund,al hasad daily fund
@@ -8,96 +12,177 @@ al-hayah-nbk-islamic-fund,al hayah nbk islamic fund
 al-masry-fund-egyptian-arab-land-bank,al masry fund egyptian arab land bank
 al-raeed-fund-,al raeed fund 
 al-thiqa-balanced-fund-cae,al thiqa balanced fund cae
+al-wefak-shariah-compliant-fund,al wefak shariah compliant fund
+alahly-tamayoz-money-market-fund,alahly tamayoz money market fund
 alajial-fund-suez-canal-bank,alajial fund suez canal bank
 albaraka-bank-islamic-fund,albaraka bank islamic fund
 alex-bank-money-market-fund,alex bank money market fund
 alkhabeer-fund,alkhabeer fund
 allianz-money-market-fund,allianz money market fund
 alpha-shariaa-fund-kfh-bank,alpha shariaa fund kfh bank
+altameer-fund,altameer fund
 aman-fund-faisal-cib,aman fund faisal cib
+aman-money-market-fund,aman money market fund
 arope-money-market-fund,arope money market fund
+az-gold-fund,az gold fund
+az-wilzy-fund,az wilzy fund
+azimut-az-lv-equity-opportunities-fund,azimut az lv equity opportunities fund
 azimut-equity-opportunities-fund,azimut equity opportunities fund
+azimut-fixed-income-fund-edkhar-az,azimut fixed income fund edkhar az
+azimut-nasser-islamic-money-fund,azimut nasser islamic money fund
 azimut-opportunities-shariah-az,azimut opportunities shariah az
+azimut-usd-az-30-,azimut usd az 30 
 bank-alexandria-mutual-fund-1,bank alexandria mutual fund 1
 bank-nxt-money-market-fund,bank nxt money market fund
+bank-of-alexandria-fixed-income-fund,bank of alexandria fixed income fund
 banque-du-caire-second-fund,banque du caire second fund
+banque-misr-day-by-day-fund,banque misr day by day fund
 banque-misr-first-fund,banque misr first fund
+banque-misr-fund-euro,banque misr fund euro
 banque-misr-second-fund,banque misr second fund
 banque-misr-third-fund,banque misr third fund
 bareeq-fixed-income-fund,bareeq fixed income fund
 bashayer-islamic-fund,bashayer islamic fund
 bdc-first-fund,bdc first fund
 beltone-b-alpha-fund,beltone b alpha fund
+beltone-b-cobonat-fund,beltone b cobonat fund
+beltone-b-secure-fund,beltone b secure fund
+beltone-b-yawmy-fund,beltone b yawmy fund
 beltone-b35-fund,beltone b35 fund
+beltone-b70-fund,beltone b70 fund
 beltone-consumer-fund,beltone consumer fund
+beltone-fadda-silver-fund,beltone fadda silver fund
 beltone-financial-fund,beltone financial fund
+beltone-fixed-income-usd-fund,beltone fixed income usd fund
 beltone-industrial-fund,beltone industrial fund
 beltone-meya-100,beltone meya 100
 beltone-real-estate-fund,beltone real estate fund
+beltone-torohat-fund,beltone torohat fund
 beltone-wafra,beltone wafra
+bullion-precious-metals-fund,bullion precious metals fund
+cash-mubasher-fund,cash mubasher fund
+ci-20-hd-fund,ci 20 hd fund
 ci-asset-management-fixed-income-fund,ci asset management fixed income fund
+ci-consumer-sectorial-fund,ci consumer sectorial fund
 ci-financial-fintech-sectoral-fund-cff,ci financial fintech sectoral fund cff
+ci-ipo-fund,ci ipo fund
 ci-real-estate-fund-cre,ci real estate fund cre
 ci-telecom-it-sectoral-fund,ci telecom it sectoral fund
+ci-the-quant-fund,ci the quant fund
+ciam-gold-fund-gold-masr,ciam gold fund gold masr
 credit-agricole-first-mutual-fund,credit agricole first mutual fund
 credit-agricole-money-market-fund,credit agricole money market fund
+dahab-mubasher-gold-fund,dahab mubasher gold fund
+day-by-day-fund-usd,day by day fund usd
 diamond-money-market-fund,diamond money market fund
+efg-hermes-islamic-equity-fund,efg hermes islamic equity fund
+efg-hermes-money-market-fund,efg hermes money market fund
 el-fanar-money-market-fund,el fanar money market fund
+el-naharda-adib-shariah-money-market-fund,el naharda adib shariah money market fund
+el-shakmagya-bokra-gold-fund,el shakmagya bokra gold fund
+elrabeh-fund-saib,elrabeh fund saib
 elthabet-fund-banque-du-caire,elthabet fund banque du caire
 etmnan-fund-fab-misr,etmnan fund fab misr
 ezdehar-sharia-compliant-balanced-fund-fab,ezdehar sharia compliant balanced fund fab
+fadda-mubasher-fund,fadda mubasher fund
 faisal-islamic-bank-egypt-fund,faisal islamic bank egypt fund
+fawry-money-market-fund,fawry money market fund
 gig-insurance,gig insurance
+gosour-equity-fund,gosour equity fund
+gozoor-fixed-income-fund-aaib,gozoor fixed income fund aaib
+granite-egp-money-market-fund,granite egp money market fund
+granite-usd-fixed-income-fund,granite usd fixed income fund
+guard-fund,guard fund
 helal-fund-bank-nxt,helal fund bank nxt
 hemaya-fund-cib,hemaya fund cib
+hermes-equity-fund-1,hermes equity fund 1
+hermes-fund-usd,hermes fund usd
+hermes-gold-fund,hermes gold fund
 horas-money-market-fund,horas money market fund
+ishraq-money-market-fund,ishraq money market fund
 iskan-money-market-fund,iskan money market fund
 istithmar-fund-cib,istithmar fund cib
 istsmar-w-aman-fixed-income-fund,istsmar w aman fixed income fund
 juman-money-market-fund-aaib,juman money market fund aaib
 kenz-egx33-shariah-fund,kenz egx33 shariah fund
+kenz-egx35-lv-fund,kenz egx35 lv fund
+kenz-egx70-fund,kenz egx70 fund
+kenz-foras-equity-fund,kenz foras equity fund
 konooz-fund-ebank,konooz fund ebank
 makaseb-fund-gig-shariah,makaseb fund gig shariah
+maksab-oz-euro-fund,maksab oz euro fund
+maksab-oz-usd-fund,maksab oz usd fund
+manasek-islamic-fund,manasek islamic fund
 mawared-fund,mawared fund
 mazaya-money-market-fund,mazaya money market fund
 mazid-fund-emirates-nbd,mazid fund emirates nbd
 menthum-grow-fund,menthum grow fund
+menthum-money-market-fund,menthum money market fund
+menthum-usd-fixed-income-fund,menthum usd fixed income fund
+mid-bank-first-fund,mid bank first fund
 mid-bank-second-fund-money-market,mid bank second fund money market
 misr-al-mostakbal-fund,misr al mostakbal fund
+misr-daily-fund,misr daily fund
 misr-equity-fund,misr equity fund
 misr-fourth-fund-elhessn,misr fourth fund elhessn
 misr-insurance-fund,misr insurance fund
 misr-shariah-equity-fund,misr shariah equity fund
+misr-takaful-fund-mtf,misr takaful fund mtf
+modkharaty-fund,modkharaty fund
 momentum-cairo-capital-fund,momentum cairo capital fund
 momentum-cairo22,momentum cairo22
 mubasher-equity-fund,mubasher equity fund
+mubasher-fixed-income-fund-usd,mubasher fixed income fund usd
 naeem-misr-sharia-fund,naeem misr sharia fund
 namaa-equity-fund-nbk,namaa equity fund nbk
 national-bank-balanced-fund,national bank balanced fund
 nbe-alhly-hayah-balanced-fund,nbe alhly hayah balanced fund
+nbe-fourth-money-market-fund,nbe fourth money market fund
 nbe-fund-3-equity,nbe fund 3 equity
 nbe-fund-5,nbe fund 5
+nbe-fund9-elwaed,nbe fund9 elwaed
 nbe-second-mutual-fund-2,nbe second mutual fund 2
+nbe-seventh-mutual-fund,nbe seventh mutual fund
 nbk-al-mizan-balanced-fund,nbk al mizan balanced fund
+odin-4-money-market-fund,odin 4 money market fund
+odin-equity-fund-trend,odin equity fund trend
+osoul-money-market-fund,osoul money market fund
+pfi-cashi-money-market-fund,pfi cashi money market fund
 pharos-fund-1,pharos fund 1
+prime-nmw-fund,prime nmw fund
 rakhaa-money-market-fund,rakhaa money market fund
+rawajj-money-market-fund,rawajj money market fund
 ruya-equity-fund,ruya equity fund
+sabayek-fund-beltone-gold,sabayek fund beltone gold
 sahmy-70-fund-ni-capital,sahmy 70 fund ni capital
 sahmy-fund-ni-capital,sahmy fund ni capital
 saib-fund-2,saib fund 2
 sanabel-islamic-fund,sanabel islamic fund
 sanadi-fund-bank-nxt,sanadi fund bank nxt
+sarwaty-money-market-fund,sarwaty money market fund
+shield-equity-fund,shield equity fund
 siula-fund-ni-capital,siula fund ni capital
 snb-emerging-markets-index-fund,snb emerging markets index fund
 sp-funds-global-technologyetf-spte,sp funds global technologyetf spte
 sp-funds-s,sp funds s
 spwo-etf,spwo etf
+stream-fixed-income-fund,stream fixed income fund
 suez-canal-bank-money-market-fund,suez canal bank money market fund
 tadawol-fund,tadawol fund
 takamol-balanced-fund-cib,takamol balanced fund cib
+target-first-fixed-income-fund,target first fixed income fund
+tawazon-qnb-fund,tawazon qnb fund
+thabat-fund-cib,thabat fund cib
+tharaa-fund,tharaa fund
 tharwa-22,tharwa 22
 tharwa-money-market-fund,tharwa money market fund
 themar-fund-qnb,themar fund qnb
+thndr-gold,thndr gold
+thndr-savings-clouds-az,thndr savings clouds az
+thndr-t70-fund,thndr t70 fund
+waffrah-plus-fund-aspire,waffrah plus fund aspire
 wethaq-money-market-fund,wethaq money market fund
 yomaty-fund-arab-bank,yomaty fund arab bank
+zaldi-elmasry-fund,zaldi elmasry fund
 zaldi-star-fund,zaldi star fund
+zayed-kol-youm-money-market-fund,zayed kol youm money market fund
