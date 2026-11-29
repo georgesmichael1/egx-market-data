@@ -8,16 +8,22 @@ capturing every session going forward. The post-close run captures the full
 day; the mid-session run captures what exists so far. Rows are keyed by their
 Cairo timestamp, so reruns never duplicate.
 
-Honest limit: 5-minute history before the first run of this pipeline is not
-available for free (egx.news sells 1-minute CSVs back to Aug 2026).
+Backfill mode (BACKFILL=1): also requests the custom range from=today-10d
+to=today. EGXHub keeps 5-minute bars for only the last ~3 trading sessions
+(older ranges come back as daily rows with date-string times, which are
+skipped here), so this picks up the few sessions before the pipeline started.
+
+Honest limit: deeper 5-minute history is not available for free anywhere
+(egx.news sells 1-minute CSVs for ~85 sessions back to ~Aug 2026).
 
 Writes:
   data/stocks/intraday/{SYM}.csv  ts,open,high,low,close,volume  (ts = Cairo local)
   status_intraday.json
 """
 
+import os
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from common import CAIRO, EGXHUB, http_get_json, merge_rows, read_csv, save_status, write_csv
 
@@ -49,6 +55,42 @@ def egxhub_intraday(symbol):
     return rows
 
 
+BACKFILL = os.environ.get("BACKFILL") == "1"
+
+
+def egxhub_intraday_backfill(symbol):
+    """Ask for each of the last 7 days individually (longer ranges come back
+    downsampled to daily). EGXHub keeps 5-minute bars for only the last ~3
+    trading sessions; days already rolled to daily return one date-string
+    candle, which is skipped here."""
+    today = datetime.now(CAIRO).date()
+    rows = []
+    for delta in range(1, 8):
+        day = today - timedelta(days=delta)
+        data = http_get_json(
+            f"{EGXHUB}/api/stocks/{symbol}/chart?from={day}&to={day}"
+        )
+        if not data or not isinstance(data, dict) or "candles" not in data:
+            continue
+        for c in data["candles"]:
+            t = c.get("time")
+            close = c.get("close")
+            if not isinstance(t, int) or close is None or close <= 0:
+                continue  # daily rows use date strings; skip them
+            ts = datetime.fromtimestamp(t, CAIRO).strftime("%Y-%m-%d %H:%M")
+            rows.append(
+                {
+                    "ts": ts,
+                    "open": c.get("open"),
+                    "high": c.get("high"),
+                    "low": c.get("low"),
+                    "close": close,
+                    "volume": c.get("volume") if c.get("volume") is not None else "",
+                }
+            )
+    return rows
+
+
 def main():
     stocks = read_csv("instruments/stocks.csv")
     if not stocks:
@@ -59,7 +101,7 @@ def main():
     updated, total_bars = 0, 0
     for i, s in enumerate(stocks):
         sym = s["symbol"]
-        rows = egxhub_intraday(sym)
+        rows = egxhub_intraday_backfill(sym) if BACKFILL else egxhub_intraday(sym)
         if not rows:
             warnings.append(f"{sym}: no intraday candles (market closed or no trades)")
         else:
@@ -80,6 +122,7 @@ def main():
 
     status = {
         "area": "stocks-intraday",
+        "backfill": BACKFILL,
         "stocks_total": len(stocks),
         "stocks_with_candles": updated,
         "bars_this_run": total_bars,
