@@ -76,7 +76,7 @@ def add_features(g):
     return g
 
 def build_dataset(panel):
-    panel = panel.groupby("symbol", group_keys=False).apply(add_features)
+    panel = pd.concat([add_features(g.copy()) for _, g in panel.groupby("symbol", sort=False)], ignore_index=True)
     panel = panel.dropna(subset=FEATURES + ["turnover_6m"])
     # cross-sectional z-scores per date, once, vectorized:
     # each signal becomes "how many sigmas above/below the average stock that day"
