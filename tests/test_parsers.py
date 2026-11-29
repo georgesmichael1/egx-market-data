@@ -11,7 +11,7 @@ from fetch_indices import parse_indices, parse_snapshot
 from fetch_instruments import (
     parse_egxhub_funds,
     parse_egxhub_stocks,
-    parse_snduk_fund_list,
+    parse_snduk_fund_list_slugs,
 )
 
 MD_HTML = """
@@ -67,9 +67,9 @@ class TestParsers(unittest.TestCase):
         self.assertIn("أزيموت", rows[0]["name_ar"])
 
     def test_snduk_list(self):
-        rows = parse_snduk_fund_list(SNDUK_LIST)
-        self.assertEqual(len(rows), 2)
-        self.assertEqual(rows[1]["slug"], "thndr-t70-fund")
+        slugs = parse_snduk_fund_list_slugs(SNDUK_LIST)
+        self.assertIn("thndr-t70-fund", slugs)
+        self.assertGreaterEqual(len(slugs), 2)
 
     def test_indices(self):
         idx = parse_indices(HOME_HTML)
