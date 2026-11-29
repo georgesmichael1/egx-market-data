@@ -1,0 +1,29 @@
+{
+ "F0_plain": {
+  "baseline": {
+   "ann_ret": 0.0004,
+   "max_dd": -0.8288,
+   "sharpe": 0.0009,
+   "mean_ic": 0.0061,
+   "first_half": -0.0076,
+   "second_half": 0.0084
+  },
+  "ridge": {
+   "ann_ret": 0.0227,
+   "max_dd": -0.9034,
+   "sharpe": 0.048,
+   "mean_ic": -0.0112,
+   "first_half": -0.1421,
+   "second_half": 0.2193
+  },
+  "lgbm": {
+   "ann_ret": 0.0535,
+   "max_dd": -0.7493,
+   "sharpe": 0.1315,
+   "mean_ic": 0.0196,
+   "first_half": -0.0641,
+   "second_half": 0.186
+  }
+ },
+ "_variants_counted": 1
+}
