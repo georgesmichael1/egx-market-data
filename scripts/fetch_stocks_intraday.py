@@ -52,38 +52,51 @@ def _candles_to_rows(data):
     return rows
 
 
-def egxhub_intraday(symbol):
-    """Today's session plus the previous 4 calendar days, asked day by day.
-    EGXHub keeps 5-minute bars for only the last ~3 sessions, so this both
-    captures today and self-heals any missed recent day inside that window.
-    Rows are merged by timestamp, so refetching never duplicates."""
-    today = datetime.now(CAIRO).date()
+FULL_SESSION_BARS = 40  # a complete EGX session is ~55 5-minute bars
+
+
+def _days_needed(path, today, span):
+    """Days within the free window that need (re)fetching: today always,
+    earlier days only when missing or clearly partial, so routine runs stay
+    fast and a missed run self-heals while the window still covers it."""
+    have = {}
+    for r in read_csv(path):
+        day = r.get("ts", "")[:10]
+        have[day] = have.get(day, 0) + 1
+    days = []
+    for delta in range(0, span):
+        day = str(today - timedelta(days=delta))
+        if delta == 0 or have.get(day, 0) < FULL_SESSION_BARS:
+            days.append(day)
+    return days
+
+
+def _fetch_days(symbol, days):
     rows = []
-    for delta in range(0, 5):
-        day = today - timedelta(days=delta)
+    for day in days:
         data = http_get_json(
             f"{EGXHUB}/api/stocks/{symbol}/chart?from={day}&to={day}"
         )
         if data and isinstance(data, dict) and "candles" in data:
             rows.extend(_candles_to_rows(data))
     return rows
+
+
+def egxhub_intraday(symbol, path):
+    """Today plus any missing/partial day in the last 4. EGXHub keeps 5-minute
+    bars for only the last ~3 sessions, so this captures today and self-heals
+    a missed recent day inside that window. Merge by ts never duplicates."""
+    today = datetime.now(CAIRO).date()
+    return _fetch_days(symbol, _days_needed(path, today, 5))
 
 
 BACKFILL = os.environ.get("BACKFILL") == "1"
 
 
-def egxhub_intraday_backfill(symbol):
+def egxhub_intraday_backfill(symbol, path):
     """Wider net for a one-off backfill run: last 8 days, day by day."""
     today = datetime.now(CAIRO).date()
-    rows = []
-    for delta in range(0, 9):
-        day = today - timedelta(days=delta)
-        data = http_get_json(
-            f"{EGXHUB}/api/stocks/{symbol}/chart?from={day}&to={day}"
-        )
-        if data and isinstance(data, dict) and "candles" in data:
-            rows.extend(_candles_to_rows(data))
-    return rows
+    return _fetch_days(symbol, _days_needed(path, today, 9))
 
 
 def main():
@@ -96,11 +109,14 @@ def main():
     updated, total_bars = 0, 0
     for i, s in enumerate(stocks):
         sym = s["symbol"]
-        rows = egxhub_intraday_backfill(sym) if BACKFILL else egxhub_intraday(sym)
-        if not rows:
-            warnings.append(f"{sym}: no intraday candles (market closed or no trades)")
+        path = f"data/stocks/intraday/{sym}.csv"
+        if BACKFILL:
+            rows = egxhub_intraday_backfill(sym, path)
         else:
-            path = f"data/stocks/intraday/{sym}.csv"
+            rows = egxhub_intraday(sym, path)
+        if not rows:
+            warnings.append(f"{sym}: no new intraday candles (up to date, market closed, or no trades)")
+        else:
             merged = merge_rows(read_csv(path), rows, "ts")
             write_csv(path, FIELDS, merged)
             updated += 1
