@@ -15,10 +15,14 @@ on:
     - cron: '15 13 * * 0-4'
     - cron: '30 8 * * 0-4'
     - cron: '15 5 * * 0'
+    - cron: '30 6 2 * *'
   workflow_dispatch:
     inputs:
       backfill:
         description: 'Full history refetch: Yahoo max history + funds monthly (true/false)'
+        default: 'false'
+      run_model:
+        description: 'Also run the monthly model retrain job (true/false)'
         default: 'false'
 
 permissions:
@@ -130,6 +134,36 @@ jobs:
             echo "No data changes this run."
           else
             git commit -m "chore(data): funds and indices $(date -u +'%Y-%m-%d %H:%M')"
+            pushed=0
+            for attempt in 1 2 3 4 5 6; do
+              if git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              echo "Push attempt $attempt failed, retrying"; git rebase --abort 2>/dev/null || true; sleep $((attempt * 4))
+            done
+            [ "$pushed" = 1 ]
+          fi
+
+  model-monthly:
+    if: github.event.schedule == '30 6 2 * *' || github.event.inputs.run_model == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install model requirements
+        run: pip install -r model/requirements.txt
+      - name: Retrain and re-test the learning machine (walk-forward)
+        run: python3 model/run_model.py
+      - name: Commit and push
+        run: |
+          git config user.name "EGX Data Auto-Updater"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add model/results/
+          if git diff --staged --quiet; then
+            echo "No result changes this run."
+          else
+            git commit -m "chore(model): monthly retrain $(date -u +'%Y-%m-%d')"
             pushed=0
             for attempt in 1 2 3 4 5 6; do
               if git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
