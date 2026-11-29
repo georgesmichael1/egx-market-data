@@ -78,3 +78,29 @@ weights in `BASELINE_W`.
 fundamental features from the daily snapshot P/E, shorter-horizon labels,
 EGX30-index market filter once `data/indices.csv` has a year of history,
 monthly retraining as a job in the consolidated workflow.
+
+## v2 round (Nov 29, evening)
+
+Asked: add valuation data, an index trend filter, monthly retraining.
+
+- **Valuation (P/E):** not tested. The repo has only one daily snapshot
+  (2026-11-29) with P/E, so there is no history to test on, and no free
+  historical P/E source was found. It will become testable after months of
+  daily snapshots. Nothing was faked.
+- **Index trend filter:** free EGX30 history does not exist (Yahoo returns a
+  single point). So the "market" is a proxy: equal-weight daily returns of the
+  30 most liquid stocks (members picked from yesterday's liquidity, no peeking).
+  Rule: stay in cash while the proxy is below its 100 or 200-day average on
+  the decision day. `model/trend_filter_test.py`, results in
+  `model/results/trend_filter_test.json`. 6 variants (3 models x 2 windows).
+  Result: the 100-day filter cut the worst drop (LightGBM -75% to -45%) and
+  lifted LightGBM to ~8.3%/yr, but still below simply holding the liquid 60
+  (13.4%/yr). 200-day was worse. Cash earns 0% in the test (real EGP deposits
+  pay interest, so the filter looks worse here than it would in life). Picked
+  between two windows on the same data, so treat any gain as unproven.
+- **Monthly retrain:** new `model-monthly` job in the same `egx_all.yml`
+  workflow. Runs on the 2nd of each month (06:30 UTC) or when a manual run
+  ticks `run_model`. It only writes `model/results/`; the three data jobs are
+  untouched and still run on their own schedules.
+
+Total variants tried so far: 21 (v1) + 6 (v2) + ~8 single-signal checks.
