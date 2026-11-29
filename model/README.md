@@ -110,5 +110,6 @@ Free daily series from Yahoo (saved in model/data_macro/): USD/EGP, Brent, gold,
 - macro_regime_test.py: 6 fixed cash rules x 4 portfolios = 24 variants. None beat simply holding; most cut return and several worsened the worst drop. (macro_regime_test.json)
 - macro_factor_test.py: 4 feature sets (plain, macro inputs, stock sensitivities to USD/EGP and Brent, both). Differences are small and the rank skill (IC) stays near zero. Best: LightGBM + sensitivities 6.5%/yr net vs 5.3% plain, vs 13.4% for holding the liquid 60. Not adopted. (macro_factor_test_*.json)
 - event_study.py: 11 dated events (dates checked against Reuters/AP/IMF). No consistent pattern; far too few events to learn from. (event_study.json)
-- GDELT news tone (Level 3): API works but rate-limits hard; not yet tested.
-Variants this round: 24 + 4 + 11 event windows. Running total so far about 21+6+8+2+24+4 = 65 model/rule variants plus the event study.
+- gdelt_tone_test.py (Level 3): GDELT daily Egypt news tone. The free API rate-limited hard, so only 2018, 2021, 2022, 2023, 2025 were downloaded (model/data_gdelt/egypt_tone.csv). 2 fixed cash rules x 4 portfolios = 8 variants over 43 periods. The rules fired in only 2 periods; no usable signal, and the sample is too thin to say more. (gdelt_tone_test.json)
+- Macro CSVs are too large to paste through the web editor; model/fetch_macro.py re-creates them from Yahoo.
+Variants this round: 24 + 4 + 8 (GDELT) + 11 event windows. Running total so far about 21+6+8+2+24+4 = 65 model/rule variants plus the event study.
