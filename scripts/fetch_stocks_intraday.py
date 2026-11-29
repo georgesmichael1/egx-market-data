@@ -31,16 +31,13 @@ FIELDS = ["ts", "open", "high", "low", "close", "volume"]
 SLEEP = 0.15
 
 
-def egxhub_intraday(symbol):
-    data = http_get_json(f"{EGXHUB}/api/stocks/{symbol}/chart?timeframe=1D")
-    if not data or not isinstance(data, dict) or "candles" not in data:
-        return []
+def _candles_to_rows(data):
     rows = []
     for c in data["candles"]:
         t = c.get("time")
         close = c.get("close")
         if not isinstance(t, int) or close is None or close <= 0:
-            continue
+            continue  # daily rows use date strings; skip them
         ts = datetime.fromtimestamp(t, CAIRO).strftime("%Y-%m-%d %H:%M")
         rows.append(
             {
@@ -55,39 +52,37 @@ def egxhub_intraday(symbol):
     return rows
 
 
-BACKFILL = os.environ.get("BACKFILL") == "1"
-
-
-def egxhub_intraday_backfill(symbol):
-    """Ask for each of the last 7 days individually (longer ranges come back
-    downsampled to daily). EGXHub keeps 5-minute bars for only the last ~3
-    trading sessions; days already rolled to daily return one date-string
-    candle, which is skipped here."""
+def egxhub_intraday(symbol):
+    """Today's session plus the previous 4 calendar days, asked day by day.
+    EGXHub keeps 5-minute bars for only the last ~3 sessions, so this both
+    captures today and self-heals any missed recent day inside that window.
+    Rows are merged by timestamp, so refetching never duplicates."""
     today = datetime.now(CAIRO).date()
     rows = []
-    for delta in range(1, 8):
+    for delta in range(0, 5):
         day = today - timedelta(days=delta)
         data = http_get_json(
             f"{EGXHUB}/api/stocks/{symbol}/chart?from={day}&to={day}"
         )
-        if not data or not isinstance(data, dict) or "candles" not in data:
-            continue
-        for c in data["candles"]:
-            t = c.get("time")
-            close = c.get("close")
-            if not isinstance(t, int) or close is None or close <= 0:
-                continue  # daily rows use date strings; skip them
-            ts = datetime.fromtimestamp(t, CAIRO).strftime("%Y-%m-%d %H:%M")
-            rows.append(
-                {
-                    "ts": ts,
-                    "open": c.get("open"),
-                    "high": c.get("high"),
-                    "low": c.get("low"),
-                    "close": close,
-                    "volume": c.get("volume") if c.get("volume") is not None else "",
-                }
-            )
+        if data and isinstance(data, dict) and "candles" in data:
+            rows.extend(_candles_to_rows(data))
+    return rows
+
+
+BACKFILL = os.environ.get("BACKFILL") == "1"
+
+
+def egxhub_intraday_backfill(symbol):
+    """Wider net for a one-off backfill run: last 8 days, day by day."""
+    today = datetime.now(CAIRO).date()
+    rows = []
+    for delta in range(0, 9):
+        day = today - timedelta(days=delta)
+        data = http_get_json(
+            f"{EGXHUB}/api/stocks/{symbol}/chart?from={day}&to={day}"
+        )
+        if data and isinstance(data, dict) and "candles" in data:
+            rows.extend(_candles_to_rows(data))
     return rows
 
 
