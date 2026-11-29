@@ -1,0 +1,199 @@
+{
+ "baseline|always_invested": {
+  "ann_ret": 0.0006,
+  "max_dd": -0.8288,
+  "cash_share": 0.0,
+  "first_half": -0.0072,
+  "second_half": 0.0084
+ },
+ "baseline|vix_gt_25": {
+  "ann_ret": -0.0235,
+  "max_dd": -0.7715,
+  "cash_share": 0.116,
+  "first_half": 0.0521,
+  "second_half": -0.0936
+ },
+ "baseline|spx_below_200dma": {
+  "ann_ret": -0.0334,
+  "max_dd": -0.7889,
+  "cash_share": 0.157,
+  "first_half": -0.041,
+  "second_half": -0.0258
+ },
+ "baseline|brent_63d_down_20": {
+  "ann_ret": -0.0317,
+  "max_dd": -0.8262,
+  "cash_share": 0.091,
+  "first_half": -0.0463,
+  "second_half": -0.017
+ },
+ "baseline|gold_63d_up_10": {
+  "ann_ret": -0.0322,
+  "max_dd": -0.7997,
+  "cash_share": 0.157,
+  "first_half": 0.0031,
+  "second_half": -0.0662
+ },
+ "baseline|usd_21d_up_5_cash": {
+  "ann_ret": 0.0084,
+  "max_dd": -0.8264,
+  "cash_share": 0.056,
+  "first_half": -0.0299,
+  "second_half": 0.0482
+ },
+ "baseline|only_after_devaluation_63d": {
+  "ann_ret": -0.044,
+  "max_dd": -0.5842,
+  "cash_share": 0.828,
+  "first_half": -0.0077,
+  "second_half": -0.0789
+ },
+ "ridge|always_invested": {
+  "ann_ret": 0.0229,
+  "max_dd": -0.9034,
+  "cash_share": 0.0,
+  "first_half": -0.1419,
+  "second_half": 0.2193
+ },
+ "ridge|vix_gt_25": {
+  "ann_ret": -0.0258,
+  "max_dd": -0.8539,
+  "cash_share": 0.116,
+  "first_half": -0.0977,
+  "second_half": 0.0519
+ },
+ "ridge|spx_below_200dma": {
+  "ann_ret": -0.0572,
+  "max_dd": -0.9274,
+  "cash_share": 0.157,
+  "first_half": -0.1918,
+  "second_half": 0.0999
+ },
+ "ridge|brent_63d_down_20": {
+  "ann_ret": -0.0279,
+  "max_dd": -0.9059,
+  "cash_share": 0.091,
+  "first_half": -0.166,
+  "second_half": 0.133
+ },
+ "ridge|gold_63d_up_10": {
+  "ann_ret": -0.0226,
+  "max_dd": -0.881,
+  "cash_share": 0.157,
+  "first_half": -0.1293,
+  "second_half": 0.0971
+ },
+ "ridge|usd_21d_up_5_cash": {
+  "ann_ret": 0.0464,
+  "max_dd": -0.8794,
+  "cash_share": 0.056,
+  "first_half": -0.1103,
+  "second_half": 0.2307
+ },
+ "ridge|only_after_devaluation_63d": {
+  "ann_ret": -0.0318,
+  "max_dd": -0.5561,
+  "cash_share": 0.828,
+  "first_half": -0.0499,
+  "second_half": -0.0133
+ },
+ "lgbm|always_invested": {
+  "ann_ret": 0.0537,
+  "max_dd": -0.7493,
+  "cash_share": 0.0,
+  "first_half": -0.0638,
+  "second_half": 0.186
+ },
+ "lgbm|vix_gt_25": {
+  "ann_ret": -0.0166,
+  "max_dd": -0.7607,
+  "cash_share": 0.116,
+  "first_half": -0.0526,
+  "second_half": 0.0209
+ },
+ "lgbm|spx_below_200dma": {
+  "ann_ret": -0.0484,
+  "max_dd": -0.8455,
+  "cash_share": 0.157,
+  "first_half": -0.1317,
+  "second_half": 0.0429
+ },
+ "lgbm|brent_63d_down_20": {
+  "ann_ret": 0.0026,
+  "max_dd": -0.8226,
+  "cash_share": 0.091,
+  "first_half": -0.1032,
+  "second_half": 0.1209
+ },
+ "lgbm|gold_63d_up_10": {
+  "ann_ret": 0.0096,
+  "max_dd": -0.7298,
+  "cash_share": 0.157,
+  "first_half": -0.0638,
+  "second_half": 0.0888
+ },
+ "lgbm|usd_21d_up_5_cash": {
+  "ann_ret": 0.0536,
+  "max_dd": -0.7239,
+  "cash_share": 0.056,
+  "first_half": -0.0553,
+  "second_half": 0.1749
+ },
+ "lgbm|only_after_devaluation_63d": {
+  "ann_ret": -0.0137,
+  "max_dd": -0.4938,
+  "cash_share": 0.828,
+  "first_half": -0.0451,
+  "second_half": 0.0187
+ },
+ "benchmark_liquid60|always_invested": {
+  "ann_ret": 0.134,
+  "max_dd": -0.5127,
+  "cash_share": 0.0,
+  "first_half": 0.1013,
+  "second_half": 0.1677
+ },
+ "benchmark_liquid60|vix_gt_25": {
+  "ann_ret": 0.0806,
+  "max_dd": -0.638,
+  "cash_share": 0.116,
+  "first_half": 0.1203,
+  "second_half": 0.0423
+ },
+ "benchmark_liquid60|spx_below_200dma": {
+  "ann_ret": 0.0532,
+  "max_dd": -0.6503,
+  "cash_share": 0.157,
+  "first_half": 0.0544,
+  "second_half": 0.0519
+ },
+ "benchmark_liquid60|brent_63d_down_20": {
+  "ann_ret": 0.1011,
+  "max_dd": -0.6407,
+  "cash_share": 0.091,
+  "first_half": 0.0867,
+  "second_half": 0.1158
+ },
+ "benchmark_liquid60|gold_63d_up_10": {
+  "ann_ret": 0.0871,
+  "max_dd": -0.5697,
+  "cash_share": 0.157,
+  "first_half": 0.0795,
+  "second_half": 0.0946
+ },
+ "benchmark_liquid60|usd_21d_up_5_cash": {
+  "ann_ret": 0.1227,
+  "max_dd": -0.5127,
+  "cash_share": 0.056,
+  "first_half": 0.1022,
+  "second_half": 0.1436
+ },
+ "benchmark_liquid60|only_after_devaluation_63d": {
+  "ann_ret": 0.0087,
+  "max_dd": -0.3209,
+  "cash_share": 0.828,
+  "first_half": -0.0089,
+  "second_half": 0.0265
+ },
+ "_variants_counted": 24
+}
