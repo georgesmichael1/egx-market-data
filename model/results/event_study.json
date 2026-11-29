@@ -1,0 +1,96 @@
+{
+ "events": [
+  {
+   "date": "2011-01-25",
+   "kind": "shock",
+   "what": "January 2011 uprising begins (EGX closed from Jan 27 to Mar 23)",
+   "next_5d": -0.1518,
+   "next_21d": -0.1509
+  },
+  {
+   "date": "2013-07-03",
+   "kind": "shock",
+   "what": "President removed by army",
+   "next_5d": 0.0568,
+   "next_21d": 0.1084
+  },
+  {
+   "date": "2016-11-03",
+   "kind": "devaluation",
+   "what": "Pound floated",
+   "next_5d": 0.151,
+   "next_21d": 0.2946
+  },
+  {
+   "date": "2016-11-11",
+   "kind": "deal",
+   "what": "IMF board approves $12bn programme",
+   "next_5d": 0.0763,
+   "next_21d": 0.1071
+  },
+  {
+   "date": "2022-02-24",
+   "kind": "shock",
+   "what": "Russia invades Ukraine",
+   "next_5d": 0.0285,
+   "next_21d": -0.0164
+  },
+  {
+   "date": "2022-03-21",
+   "kind": "devaluation",
+   "what": "Pound devalued ~14%, rate hike",
+   "next_5d": -0.0463,
+   "next_21d": -0.1363
+  },
+  {
+   "date": "2022-10-27",
+   "kind": "devaluation",
+   "what": "Flexible FX regime, pound falls, IMF $3bn deal",
+   "next_5d": -0.005,
+   "next_21d": 0.1175
+  },
+  {
+   "date": "2023-01-11",
+   "kind": "devaluation",
+   "what": "Pound hits new lows after shift to flexible regime",
+   "next_5d": 0.0522,
+   "next_21d": 0.0242
+  },
+  {
+   "date": "2023-10-07",
+   "kind": "shock",
+   "what": "Gaza war begins",
+   "next_5d": 0.0829,
+   "next_21d": 0.2765
+  },
+  {
+   "date": "2024-02-23",
+   "kind": "deal",
+   "what": "UAE Ras El-Hekma $35bn deal",
+   "next_5d": 0.024,
+   "next_21d": -0.0852
+  },
+  {
+   "date": "2024-03-06",
+   "kind": "devaluation",
+   "what": "Pound floated again, IMF raised to $8bn",
+   "next_5d": -0.0441,
+   "next_21d": -0.1036
+  }
+ ],
+ "_events_counted": 11,
+ "all_days_avg_5d": 0.001,
+ "all_days_avg_21d": 0.0044,
+ "devaluation_mean_5d": 0.0216,
+ "devaluation_wins_5d": "2/5",
+ "devaluation_mean_21d": 0.0393,
+ "devaluation_wins_21d": "3/5",
+ "deal_mean_5d": 0.0502,
+ "deal_wins_5d": "2/2",
+ "deal_mean_21d": 0.011,
+ "deal_wins_21d": "1/2",
+ "shock_mean_5d": 0.0041,
+ "shock_wins_5d": "3/4",
+ "shock_mean_21d": 0.0544,
+ "shock_wins_21d": "2/4"
+}
