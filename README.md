@@ -26,7 +26,7 @@ and HUN repos. Each job validates its own output, commits only its own files,
 and turns red only on real problems.
 
 Schedule (UTC; Cairo is UTC+2 winter / UTC+3 summer, session 10:00-14:30):
-- Sun-Thu 11:45 UTC: everything (post-close capture)
+- Sun-Thu 13:15 UTC: everything (post-close capture, ~45 min after the 14:30 close in winter)
 - Sun-Thu 08:30 UTC: intraday only (mid-session capture)
 - Sunday 05:15 UTC: instrument list refresh + fund monthly history
 
