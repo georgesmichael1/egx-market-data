@@ -47,10 +47,8 @@ def parse_egxhub_funds(html):
     return rows
 
 
-def parse_snduk_fund_list(html):
-    slugs = sorted(set(re.findall(r'/eg/funds/([a-z0-9-]+)', html)))
-    skip = {"compare", "categories"}
-    return [{"slug": s, "name": s.replace("-", " ")} for s in slugs if s not in skip]
+def parse_snduk_fund_list_slugs(html):
+    return set(re.findall(r'/eg/funds/([a-z0-9-]+)', html))
 
 
 def main():
@@ -70,8 +68,17 @@ def main():
     if len(funds_h) < 40:
         problems.append(f"EGXHub fund list looks short: {len(funds_h)}")
 
+    # SNDUK: the /eg/funds listing shows only a subset; the sitemap lists
+    # every fund page (incl. Thndr T70, thndr-gold). Merge both sources.
+    skip = {"compare", "categories", "bond", ""}
+    slugs = set()
     html = http_get(f"{SNDUK}/eg/funds?lang=en", timeout=60)
-    funds_s = parse_snduk_fund_list(html or "")
+    slugs.update(parse_snduk_fund_list_slugs(html or ""))
+    sm = http_get(f"{SNDUK}/sitemap.xml", timeout=60)
+    slugs.update(parse_snduk_fund_list_slugs(sm or ""))
+    funds_s = [
+        {"slug": s, "name": s.replace("-", " ")} for s in sorted(slugs) if s not in skip
+    ]
     write_csv("instruments/funds_snduk.csv", ["slug", "name"], funds_s)
     print(f"SNDUK funds: {len(funds_s)}")
     if len(funds_s) < 80:
