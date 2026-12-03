@@ -2,10 +2,10 @@
   "area": "funds",
   "egxhub_funds_total": 54,
   "egxhub_funds_updated": 54,
-  "snduk_funds_total": 187,
-  "snduk_funds_updated": 74,
+  "snduk_funds_total": 185,
+  "snduk_funds_updated": 51,
   "monthly_refreshed": 0,
   "warnings": [],
   "problems": [],
-  "last_run_cairo": "2026-12-02 15:39:51 EET"
+  "last_run_cairo": "2026-12-03 15:40:08 EET"
 }
