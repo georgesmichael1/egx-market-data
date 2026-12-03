@@ -220,130 +220,130 @@
     "max_dd": -0.5127,
     "periods": 198
   },
-  "_watchlist_as_of": "2026-11-29",
+  "_watchlist_as_of": "2026-12-02",
   "_watchlist": [
     {
       "symbol": "EGBE",
-      "turnover_6m": 70813392.24899998,
-      "baseline": -2.48,
-      "ridge": 0.307,
-      "lgbm": 8.268
+      "turnover_6m": 70394432.5065,
+      "baseline": -2.55,
+      "ridge": 0.311,
+      "lgbm": 7.846
     },
     {
       "symbol": "ROTO",
-      "turnover_6m": 118030121.5305,
-      "baseline": -0.308,
-      "ridge": 0.066,
-      "lgbm": 0.012
+      "turnover_6m": 116122492.18450001,
+      "baseline": -0.35,
+      "ridge": 0.076,
+      "lgbm": 0.0
     },
     {
       "symbol": "PRDC",
-      "turnover_6m": 32598975.68,
-      "baseline": -0.133,
-      "ridge": 0.051,
-      "lgbm": -0.005
-    },
-    {
-      "symbol": "OFH",
-      "turnover_6m": 32748797.76386714,
-      "baseline": -0.133,
-      "ridge": 0.042,
-      "lgbm": -0.016
+      "turnover_6m": 32298009.380000003,
+      "baseline": -0.116,
+      "ridge": 0.05,
+      "lgbm": 0.002
     },
     {
       "symbol": "ELSH",
-      "turnover_6m": 30874029.5,
-      "baseline": -0.062,
-      "ridge": 0.04,
-      "lgbm": -0.014
-    },
-    {
-      "symbol": "EXPA",
-      "turnover_6m": 28394663.11,
-      "baseline": -0.138,
-      "ridge": 0.036,
-      "lgbm": -0.006
+      "turnover_6m": 29255312.229999997,
+      "baseline": 0.0,
+      "ridge": 0.041,
+      "lgbm": -0.013
     },
     {
       "symbol": "RMDA",
-      "turnover_6m": 28036342.475,
-      "baseline": -0.012,
-      "ridge": 0.025,
-      "lgbm": -0.019
+      "turnover_6m": 27835318.81,
+      "baseline": 0.037,
+      "ridge": 0.033,
+      "lgbm": -0.006
     },
     {
-      "symbol": "EGTS",
-      "turnover_6m": 28993547.145000003,
-      "baseline": -0.295,
-      "ridge": 0.025,
-      "lgbm": -0.016
+      "symbol": "ELEC",
+      "turnover_6m": 35800933.03,
+      "baseline": -0.28,
+      "ridge": 0.031,
+      "lgbm": -0.036
+    },
+    {
+      "symbol": "EXPA",
+      "turnover_6m": 28880855.43,
+      "baseline": -0.204,
+      "ridge": 0.028,
+      "lgbm": -0.028
     },
     {
       "symbol": "MASR",
       "turnover_6m": 57548341.724999994,
-      "baseline": -0.06,
-      "ridge": 0.025,
-      "lgbm": -0.021
-    },
-    {
-      "symbol": "CLHO",
-      "turnover_6m": 36244363.75,
-      "baseline": 0.092,
-      "ridge": 0.021,
-      "lgbm": -0.002
+      "baseline": -0.037,
+      "ridge": 0.028,
+      "lgbm": -0.006
     },
     {
       "symbol": "UEGC",
       "turnover_6m": 30595220.1591177,
       "baseline": -0.182,
-      "ridge": 0.021,
-      "lgbm": -0.022
+      "ridge": 0.026,
+      "lgbm": -0.014
     },
     {
-      "symbol": "RAYA",
-      "turnover_6m": 47241096.86,
-      "baseline": 0.011,
-      "ridge": 0.014,
-      "lgbm": -0.009
+      "symbol": "CLHO",
+      "turnover_6m": 36026688.85,
+      "baseline": 0.04,
+      "ridge": 0.023,
+      "lgbm": -0.006
     },
     {
-      "symbol": "ELEC",
-      "turnover_6m": 36525083.47,
-      "baseline": -0.248,
-      "ridge": 0.013,
-      "lgbm": -0.018
+      "symbol": "OFH",
+      "turnover_6m": 32748797.76386714,
+      "baseline": -0.11,
+      "ridge": 0.023,
+      "lgbm": -0.007
     },
     {
-      "symbol": "HDBK",
-      "turnover_6m": 27341402.48,
-      "baseline": -0.141,
-      "ridge": 0.013,
-      "lgbm": -0.039
+      "symbol": "EGTS",
+      "turnover_6m": 28993547.145000003,
+      "baseline": -0.143,
+      "ridge": 0.022,
+      "lgbm": -0.015
+    },
+    {
+      "symbol": "CERA",
+      "turnover_6m": 32575993.89,
+      "baseline": -0.325,
+      "ridge": 0.018,
+      "lgbm": -0.013
+    },
+    {
+      "symbol": "EGCH",
+      "turnover_6m": 55147793.345,
+      "baseline": -0.135,
+      "ridge": 0.016,
+      "lgbm": -0.036
     },
     {
       "symbol": "OCDI",
-      "turnover_6m": 47308203.06,
-      "baseline": -0.101,
-      "ridge": 0.011,
-      "lgbm": -0.013
+      "turnover_6m": 48128154.295,
+      "baseline": 0.035,
+      "ridge": 0.014,
+      "lgbm": -0.019
     }
   ],
   "_ridge_weights": {
-    "mom_21_z": 0.0043,
-    "mom_63_z": 0.0014,
+    "mom_21_z": 0.0042,
+    "mom_63_z": 0.0015,
     "mom_126_z": -0.0127,
     "vol_20_z": 0.0134,
     "dist_high_252_z": 0.0032,
-    "vol_chg_21_z": -0.0022,
-    "log_turnover_z": -0.0911
+    "vol_chg_21_z": -0.0023,
+    "log_turnover_z": -0.0913
   },
   "_lgbm_importance": {
-    "log_turnover_z": 729,
-    "mom_126_z": 362,
-    "vol_20_z": 339,
-    "dist_high_252_z": 211,
+    "log_turnover_z": 707,
+    "mom_126_z": 350,
+    "vol_20_z": 348,
     "vol_chg_21_z": 209,
-    "mom_63_z": 160,
-    "mom_21_z": 140
+    "dist_high_252_z": 181,
+    "mom_63_z": 163,
+    "mom_21_z": 162
   }
 }
