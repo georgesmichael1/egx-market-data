@@ -29,6 +29,7 @@ from common import CAIRO, EGXHUB, http_get_json, merge_rows, read_csv, save_stat
 
 FIELDS = ["ts", "open", "high", "low", "close", "volume"]
 SLEEP = 0.15
+REQUEST_SLEEP = 0.5  # pace EGXHub chart calls to avoid HTTP 429 rate limits
 
 
 def _candles_to_rows(data):
@@ -79,6 +80,9 @@ def _fetch_days(symbol, days):
         )
         if data and isinstance(data, dict) and "candles" in data:
             rows.extend(_candles_to_rows(data))
+        # Several missing/partial days can trigger multiple requests per stock.
+        # Space every chart request, not just each stock, to avoid EGXHub 429s.
+        time.sleep(REQUEST_SLEEP)
     return rows
 
 
