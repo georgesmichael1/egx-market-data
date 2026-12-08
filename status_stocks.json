@@ -11,16 +11,14 @@
     "CIRA: no EGXHub daily candles",
     "FAITA: no EGXHub daily candles",
     "FERC: no EGXHub daily candles",
-    "FERT: no EGXHub daily candles",
+    "MILS: no EGXHub daily candles",
     "MIPH: no EGXHub daily candles",
     "MMAT: no EGXHub daily candles",
-    "MOED: no EGXHub daily candles",
-    "SIPC: no EGXHub daily candles",
-    "SKPC: no EGXHub daily candles",
-    "SMFR: no EGXHub daily candles"
+    "SEIG: no EGXHub daily candles",
+    "SIPC: no EGXHub daily candles"
   ],
   "problems": [],
-  "last_run_cairo": "2026-12-08 05:03:35 EET",
+  "last_run_cairo": "2026-12-08 15:28:17 EET",
   "validation": {
     "files_checked": 289,
     "cross_checked": 21,
