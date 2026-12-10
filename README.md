@@ -30,8 +30,23 @@ Schedule (UTC; Cairo is UTC+2 winter / UTC+3 summer, session 10:00-14:30):
 - Sun-Thu 08:30 UTC: intraday only (mid-session capture)
 - Sunday 05:15 UTC: instrument list refresh + fund monthly history
 
-Manual run: Actions → EGX All Updates → Run workflow. Set `backfill=true` for
-a full history refetch (Yahoo max history per stock, fund monthly history).
+Manual run: Actions → EGX All Updates → Run workflow. With `run_model=false`
+and `backfill=false` (the defaults), a manual dispatch runs all three data jobs:
+`stocks-daily`, `stocks-intraday`, and `funds-and-indices`. Do not enable
+`backfill` for a routine run; it requests historical refetches.
+
+GitHub scheduled workflow runs may start hours after their cron time. This was
+observed on Dec 9-10, 2026: runs #28, #30, and #31 started many hours late.
+Because EGXHub intraday data is current-session only, those late runs returned
+only 1-3 of 289 stocks and failed the intraday completeness check. When timing
+matters, use a manual post-close dispatch rather than waiting for the scheduled
+run. A manual dispatch runs all three data jobs, not just intraday. Check the
+run and status files to confirm each job's output.
+
+Verified example: manual run #32 on Dec 10, 2026 ran and committed all three
+data jobs. It updated 289/289 daily stocks, captured 289/289 intraday stocks
+(16,060 bars), and updated funds and indices. The monthly model job was
+skipped. See [run #32](https://github.com/georgesmichael1/egx-market-data/actions/runs/48555788901).
 
 ## Rules the pipeline follows
 
