@@ -14,13 +14,12 @@
     "FERT: no EGXHub daily candles",
     "MIPH: no EGXHub daily candles",
     "MMAT: no EGXHub daily candles",
-    "MOED: no EGXHub daily candles",
+    "SEIG: no EGXHub daily candles",
     "SIPC: no EGXHub daily candles",
-    "SKPC: no EGXHub daily candles",
-    "SMFR: no EGXHub daily candles"
+    "SKPC: no EGXHub daily candles"
   ],
   "problems": [],
-  "last_run_cairo": "2026-12-23 15:31:46 EET",
+  "last_run_cairo": "2026-12-23 21:40:46 EET",
   "validation": {
     "files_checked": 289,
     "cross_checked": 6,
