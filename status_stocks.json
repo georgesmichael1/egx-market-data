@@ -13,7 +13,7 @@
     "GTWL: no EGXHub daily candles",
     "HALN: no EGXHub daily candles",
     "HBCO: no EGXHub daily candles",
-    "HDBK: no EGXHub daily candles",
+    "NEDA: no EGXHub daily candles",
     "NHPS: no EGXHub daily candles",
     "NINH: no EGXHub daily candles",
     "NIPH: no EGXHub daily candles",
@@ -23,7 +23,7 @@
     "UPMS: no EGXHub daily candles"
   ],
   "problems": [],
-  "last_run_cairo": "2026-12-27 20:33:17 EET",
+  "last_run_cairo": "2026-12-28 15:22:49 EET",
   "validation": {
     "files_checked": 310,
     "cross_checked": 5,
