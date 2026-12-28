@@ -2,9 +2,9 @@
   "area": "stocks-intraday",
   "backfill": false,
   "stocks_total": 265,
-  "stocks_with_candles": 239,
-  "bars_this_run": 12539,
-  "warnings_count": 26,
+  "stocks_with_candles": 261,
+  "bars_this_run": 13387,
+  "warnings_count": 4,
   "problems": [],
-  "last_run_cairo": "2026-12-27 20:42:31 EET"
+  "last_run_cairo": "2026-12-28 15:32:29 EET"
 }
