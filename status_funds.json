@@ -31,8 +31,8 @@
     "egxhub fund ATTIJARI: no NAV candles",
     "egxhub fund MIDB-CASH: no NAV candles",
     "egxhub fund BDC-YOUM: no NAV candles",
-    "egxhub fund ARAB-YOMATY: no NAV candles",
     "egxhub fund AZ-HALA: no NAV candles",
+    "egxhub fund ARAB-YOMATY: no NAV candles",
     "egxhub fund SAIB-CASH: no NAV candles",
     "egxhub fund ABC-MAZAYA: no NAV candles",
     "egxhub fund ADIB-NAHARDA: no NAV candles",
@@ -58,5 +58,5 @@
     "egxhub fund B-YAWMY: no NAV candles"
   ],
   "problems": [],
-  "last_run_cairo": "2026-12-29 22:57:40 EET"
+  "last_run_cairo": "2026-12-30 15:41:03 EET"
 }
