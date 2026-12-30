@@ -44,8 +44,8 @@
     "egxhub fund AZ-EQT: no NAV candles",
     "egxhub fund B-CONS: no NAV candles",
     "egxhub fund B-IND: no NAV candles",
-    "egxhub fund AZ-SAV: no NAV candles",
     "egxhub fund MAASHY: no NAV candles",
+    "egxhub fund AZ-SAV: no NAV candles",
     "egxhub fund AZ-T27USD: no NAV candles",
     "egxhub fund B-USD: no NAV candles",
     "egxhub fund AZ-T29USD: no NAV candles",
@@ -58,5 +58,5 @@
     "egxhub fund B-YAWMY: no NAV candles"
   ],
   "problems": [],
-  "last_run_cairo": "2026-12-30 15:41:03 EET"
+  "last_run_cairo": "2026-12-30 16:34:10 EET"
 }
